@@ -1,0 +1,28 @@
+﻿@model MySocialApp.DataLayer.Model.Post
+
+@{
+    ViewData["Title"] = "ایجاد پست جدید";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Caption" class="form-label"></label>
+        <textarea asp-for="Caption" class="form-control"></textarea>
+        <span asp-validation-for="Caption" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="mediaFiles" class="form-label">آپلود مدیا (حداکثر ۱۰ فایل عکس یا ویدیو)</label>
+        <input type="file" name="mediaFiles" id="mediaFiles" accept="image/*,video/*" multiple class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">ارسال پست</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

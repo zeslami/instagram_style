@@ -1,0 +1,64 @@
+﻿@model MySocialApp.DataLayer.Model.Post
+
+@{
+    ViewData["Title"] = "ویرایش پست";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Caption" class="form-label"></label>
+        <textarea asp-for="Caption" class="form-control"></textarea>
+        <span asp-validation-for="Caption" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <h5>مدیاهای فعلی</h5>
+        @if (Model.PostMedia != null && Model.PostMedia.Any())
+        {
+            <div class="row">
+                @foreach (var media in Model.PostMedia)
+                {
+                    <div class="col-md-3 text-center mb-3">
+                        @if (media.MediaType.StartsWith("image"))
+                        {
+                            <img src="@media.MediaUrl" alt="media" class="img-thumbnail" style="max-height:150px;max-width:100%;" />
+                        }
+                        else if (media.MediaType.StartsWith("video"))
+                        {
+                            <video controls height="150" style="max-width:100%;">
+                                <source src="@media.MediaUrl" type="@media.MediaType" />
+                                مرورگر شما از پخش این ویدیو پشتیبانی نمی‌کند.
+                            </video>
+                        }
+                        <div class="form-check mt-1">
+                            <input type="checkbox" name="deleteMediaIds" value="@media.Id" class="form-check-input" id="deleteMedia_@media.Id" />
+                            <label class="form-check-label" for="deleteMedia_@media.Id">حذف</label>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>هیچ مدیایی وجود ندارد.</p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label for="newMediaFiles" class="form-label">افزودن مدیای جدید (عکس یا ویدیو)</label>
+        <input type="file" name="newMediaFiles" id="newMediaFiles" accept="image/*,video/*" multiple class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">ذخیره تغییرات</button>
+    <a asp-action="Index" class="btn btn-secondary">بازگشت</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

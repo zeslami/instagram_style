@@ -1,0 +1,49 @@
+﻿@{
+    var isLoggedIn = User?.Identity?.IsAuthenticated ?? false;
+    var username = isLoggedIn ? User.Identity.Name : "Guest";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MySocialApp</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="bg-light border-bottom mb-3 p-2">
+        <div class="container d-flex justify-content-between">
+            <div>
+                <a asp-controller="Home" asp-action="Index" class="navbar-brand">MySocialApp</a>
+            </div>
+            <div>
+                @if (isLoggedIn)
+                {
+                    <span class="me-2">Hi, @username</span>
+                    <a asp-controller="Account" asp-action="Logout">Logout</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="me-2">Login</a>
+                    <a asp-controller="Account" asp-action="Register">Register</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-light border-top mt-3 p-3 text-center">
+        <small>© @DateTime.Now.Year - MySocialApp</small>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
