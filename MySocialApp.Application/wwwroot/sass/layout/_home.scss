@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 ﻿.post_page {
+=======
+.post_page{
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     z-index: 1;
     display: grid;
     grid-template-columns: 1fr 5fr;
     // flex-direction: row;
     // justify-content: flex-start;
+<<<<<<< HEAD
     @include small-screen {
         // flex-direction: column;
         grid-template-columns: 1fr;
@@ -16,15 +21,36 @@
         grid-template-columns: 3fr 1fr;
 
         @include medium-screen {
+=======
+    @include small-screen{
+        // flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+    .second_container{
+        margin-top: 35px;
+        margin-right: 3em;
+        
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        @include medium-screen{
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
             display: flex;
             justify-content: center;
             align-self: center;
             margin: 35px 10px;
         }
     }
+<<<<<<< HEAD
 
     .icon_left img {
         align-items: center;
         margin-right: 10px;
     }
 }
+=======
+    .icon_left img{
+        align-items: center;
+        margin-right: 10px;
+    }
+}
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6

@@ -1,14 +1,24 @@
+<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySocialApp.DataLayer;
 using MySocialApp.DataLayer.Model;
 using System;
 using System.Linq;
+=======
+﻿using Microsoft.AspNetCore.Mvc;
+using MySocialApp.DataLayer;
+using MySocialApp.DataLayer.Model;
+using System;
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 using System.Security.Claims;
 
 namespace MySocialApp.Controllers
 {
+<<<<<<< HEAD
     [Authorize]
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     public class CommentController : Controller
     {
         private readonly UnitOfWork _unitOfWork;
@@ -18,6 +28,7 @@ namespace MySocialApp.Controllers
             _unitOfWork = unitOfWork;
         }
 
+<<<<<<< HEAD
         [IgnoreAntiforgeryToken]
         [HttpPost]
         public IActionResult AddComment(int postId, string content, int? parentCommentId)
@@ -26,11 +37,17 @@ namespace MySocialApp.Controllers
             if (!User.Identity.IsAuthenticated || string.IsNullOrEmpty(User.FindFirstValue(ClaimTypes.NameIdentifier)))
                 return Unauthorized();
 
+=======
+        [HttpPost]
+        public IActionResult AddComment(int postId, string content, int? parentCommentId)
+        {
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
             if (string.IsNullOrWhiteSpace(content))
                 return Json(new { success = false, message = "متن کامنت خالی است" });
 
             int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
+<<<<<<< HEAD
             var post = _unitOfWork.Posts.Get(postId);
             if (post == null)
                 return NotFound();
@@ -47,6 +64,8 @@ namespace MySocialApp.Controllers
                 return Forbid();
 
             // ایجاد کامنت جدید با نام درست فیلدها
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
             var comment = new Comment
             {
                 PostId = postId,
@@ -61,6 +80,7 @@ namespace MySocialApp.Controllers
 
             var userName = _unitOfWork.Users.Get(userId)?.FullName ?? "کاربر";
 
+<<<<<<< HEAD
             // خروجی JSON برای بروز رسانی UI در فرانت
             return Json(new
             {
@@ -77,5 +97,19 @@ namespace MySocialApp.Controllers
             });
 
         }
+=======
+            // خروجی JSON برای آپدیت زنده UI
+            return Json(new
+            {
+                success = true,
+                userName,
+                content,
+                createdAt = comment.CreatedAt?.ToString("yyyy/MM/dd HH:mm") ?? ""
+            });
+        }
+
+
+
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     }
 }

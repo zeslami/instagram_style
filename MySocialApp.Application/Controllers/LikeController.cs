@@ -1,14 +1,25 @@
+<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+=======
+﻿using Microsoft.AspNetCore.Mvc;
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 using MySocialApp.DataLayer;
 using MySocialApp.DataLayer.Model;
 using System;
 using System.Linq;
 using System.Security.Claims;
+<<<<<<< HEAD
 
 namespace MySocialApp.Controllers
 {
     [Authorize]
+=======
+using System.Threading.Tasks;
+
+namespace MySocialApp.Controllers
+{
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     public class LikeController : Controller
     {
         private readonly UnitOfWork _unitOfWork;
@@ -21,6 +32,7 @@ namespace MySocialApp.Controllers
         [HttpPost]
         public IActionResult ToggleLike(int postId)
         {
+<<<<<<< HEAD
             // [Authorize] این کار رو انجام میده، ولی برای اطمینان:
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
                 return Unauthorized();
@@ -42,21 +54,30 @@ namespace MySocialApp.Controllers
 
             if (!canLike)
                 return Forbid();
+=======
+            int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 
             var existingLike = _unitOfWork.Likes
                 .GetAll(l => l.UserId == userId && l.PostId == postId)
                 .FirstOrDefault();
 
             bool isLiked;
+<<<<<<< HEAD
 
             if (existingLike != null)
             {
                 // لایک وجود داشت → حذفش کن
+=======
+            if (existingLike != null)
+            {
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
                 _unitOfWork.Likes.Delete(existingLike);
                 isLiked = false;
             }
             else
             {
+<<<<<<< HEAD
                 // لایک نبود → اضافه کن
                 _unitOfWork.Likes.Insert(new Like
                 {
@@ -92,10 +113,20 @@ namespace MySocialApp.Controllers
                     }
                 }
 
+=======
+                var like = new Like
+                {
+                    UserId = userId,
+                    PostId = postId,
+                    LikedAt = DateTime.Now
+                };
+                _unitOfWork.Likes.Insert(like);
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
                 isLiked = true;
             }
 
             _unitOfWork.Complete();
+<<<<<<< HEAD
 
             var likeCount = _unitOfWork.Likes
                 .GetAll(l => l.PostId == postId)
@@ -105,3 +136,13 @@ namespace MySocialApp.Controllers
         }
     }
 }
+=======
+            var likeCount = _unitOfWork.Likes.GetAll(l => l.PostId == postId).Count();
+
+            // خروجی JSON به جای ریدایرکت
+            return Json(new { isLiked, likeCount });
+        }
+
+    }
+}
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6

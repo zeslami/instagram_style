@@ -4,15 +4,24 @@
     ViewData["Title"] = "ایجاد پست جدید";
 }
 
+<<<<<<< HEAD
 <h2>ایجاد پست جدید</h2>
 
 <form asp-action="Create" method="post">
     <div class="form-group mb-3">
         <label asp-for="Caption" class="form-label">کپشن</label>
+=======
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Caption" class="form-label"></label>
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         <textarea asp-for="Caption" class="form-control"></textarea>
         <span asp-validation-for="Caption" class="text-danger"></span>
     </div>
 
+<<<<<<< HEAD
     <div class="form-group mb-3">
         <label>لینک عکس یا ویدیو (حداکثر ۱۰ عدد)</label>
         <div id="mediaInputs">
@@ -30,12 +39,18 @@
             }
         </select>
         <small class="text-muted">کلید Ctrl یا Shift را برای انتخاب چندکاربر نگه دارید.</small>
+=======
+    <div class="mb-3">
+        <label for="mediaFiles" class="form-label">آپلود مدیا (حداکثر ۱۰ فایل عکس یا ویدیو)</label>
+        <input type="file" name="mediaFiles" id="mediaFiles" accept="image/*,video/*" multiple class="form-control" />
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     </div>
 
     <button type="submit" class="btn btn-primary">ارسال پست</button>
 </form>
 
 @section Scripts {
+<<<<<<< HEAD
     <partial name="_ValidationScriptsPartial" />
     <script>
         function addMediaInput() {
@@ -46,3 +61,9 @@
     </script>
 }
 
+=======
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+=======
+<Project Sdk="Microsoft.NET.Sdk.Web">
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -7,6 +11,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
+=======
+    <Compile Remove="Imags\**" />
+    <Content Remove="Imags\**" />
+    <EmbeddedResource Remove="Imags\**" />
+    <None Remove="Imags\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.18" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
@@ -24,9 +38,12 @@
     <ProjectReference Include="..\MySocialApp.ViewModels\MySocialApp.ViewModels.csproj" />
   </ItemGroup>
 
+<<<<<<< HEAD
   <ItemGroup>
     <Folder Include="images\" />
     <Folder Include="Imags\" />
   </ItemGroup>
 
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 </Project>

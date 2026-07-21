@@ -17,6 +17,10 @@
 
   <ItemGroup>
     <Folder Include="Context\" />
+<<<<<<< HEAD
+=======
+    <Folder Include="Model\" />
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
   </ItemGroup>
 
 </Project>

@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 ﻿@model MySocialApp.DataLayer.Model.User
 @{
+=======
+﻿@{
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewData["Title"] = "Edit Profile";
 }
 
+<<<<<<< HEAD
 <h2>Edit Profile</h2>
 
 <form asp-action="Edit" method="post" enctype="multipart/form-data">
@@ -32,3 +37,108 @@
     <button type="submit" class="btn btn-primary">Save Changes</button>
     <a asp-action="Details" asp-route-username="@Model.Username" class="btn btn-secondary">Cancel</a>
 </form>
+=======
+<div class="post_page">
+    <!-- nav menu -->
+    <div class="nav_menu">
+        <div class="fix_top">
+            <!-- nav big -->
+            <div class="nav">
+                <div class="logo">
+                    <a asp-controller="Home" asp-action="Index">
+                        <img class="d-block d-lg-none small-logo" src="~/images/instagram.png" alt="logo">
+                        <img class="d-none d-lg-block" src="~/images/logo_menu.png" alt="logo">
+                    </a>
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li><a class="active" asp-controller="Home" asp-action="Index"><img src="~/images/accueil.png"><span class="d-none d-lg-block">Home</span></a></li>
+                        <li><a href="#"><img src="~/images/search.png"><span class="d-none d-lg-block">Search</span></a></li>
+                        <li><a asp-controller="Explore" asp-action="Index"><img src="~/images/compass.png"><span class="d-none d-lg-block">Explore</span></a></li>
+                        <li><a asp-controller="Reels" asp-action="Index"><img src="~/images/video.png"><span class="d-none d-lg-block">Reels</span></a></li>
+                        <li><a asp-controller="Messages" asp-action="Index"><img src="~/images/send.png"><span class="d-none d-lg-block">Messages</span></a></li>
+                        <li class="notification_icon"><a asp-controller="Notifications" asp-action="Index"><img src="~/images/love.png"><span class="d-none d-lg-block">Notifications</span></a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#create_modal"><img src="~/images/tab.png"><span class="d-none d-lg-block">Create</span></a></li>
+                        <li><a asp-controller="Profile" asp-action="Index"><img class="circle story" src="~/images/profile_img.jpg"><span class="d-none d-lg-block">Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="more">
+                    <div class="btn-group dropup">
+                        <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+                            <img src="~/images/menu.png"><span class="d-none d-lg-block">More</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Settings<img src="~/images/reglage.png"></a></li>
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Log out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- bottom nav small -->
+            <div class="nav_bottom">
+                <a asp-controller="Home" asp-action="Index"><img src="~/images/accueil.png"></a>
+                <a asp-controller="Explore" asp-action="Index"><img src="~/images/compass.png"></a>
+                <a asp-controller="Reels" asp-action="Index"><img src="~/images/video.png"></a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#create_modal"><img src="~/images/tab.png"></a>
+                <a asp-controller="Profile" asp-action="Index"><img class="circle story" src="~/images/profile_img.jpg"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- edit profile section -->
+    <div class="profile_container">
+        <div class="profile_info">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <div class="cart">
+                    <div class="img">
+                        <img src="~/images/profile_img.jpg" alt="">
+                        <input type="file" name="ProfileImage" class="form-control mt-2" />
+                    </div>
+                    <div class="info">
+                        <p class="name">@User.Identity.Name</p>
+                        <div class="form-group mt-2">
+                            <label>Full Name</label>
+                            <input type="text" name="FullName" class="form-control" />
+                        </div>
+                        <div class="form-group mt-2">
+                            <label>Username</label>
+                            <input type="text" name="Username" class="form-control" />
+                        </div>
+                        <div class="form-group mt-2">
+                            <label>Bio</label>
+                            <textarea name="Bio" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label>Email</label>
+                            <input type="email" name="Email" class="form-control" />
+                        </div>
+                        <div class="form-group mt-2">
+                            <label>Phone</label>
+                            <input type="text" name="Phone" class="form-control" />
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- create modal -->
+<div class="modal fade" id="create_modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title w-100 fs-5">Create new post</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img class="up_load" src="~/images/upload.png" alt="upload">
+                <p>Drag photos and videos here</p>
+                <input class="form-control" type="file" name="PostImage">
+            </div>
+        </div>
+    </div>
+</div>
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6

@@ -19,9 +19,13 @@ namespace MySocialApp.DataLayer
         public IFollowRequestRepository FollowRequests { get; }
         public IPostMediaRepository PostMedias { get; }
         public ITagRepository Tags { get; }
+<<<<<<< HEAD
         public IChatMessageRepository ChatMessages { get; private set; }
 
         public INotificationRepository Notifications { get; }
+=======
+
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         public UnitOfWork(AppDbContext context,
                           IUserRepository users,
                           IPostRepository posts,
@@ -29,9 +33,13 @@ namespace MySocialApp.DataLayer
                           ILikeRepository likes,
                           IFollowRequestRepository followRequests,
                           IPostMediaRepository postMedias,
+<<<<<<< HEAD
                           ITagRepository tags,
                           IChatMessageRepository chatMessages,
                           INotificationRepository notifications)
+=======
+                          ITagRepository tags)
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         {
             _context = context;
             Users = users;
@@ -41,8 +49,11 @@ namespace MySocialApp.DataLayer
             FollowRequests = followRequests;
             PostMedias = postMedias;
             Tags = tags;
+<<<<<<< HEAD
             ChatMessages = chatMessages;
             Notifications = notifications;
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         }
 
         public int Complete()
@@ -50,7 +61,10 @@ namespace MySocialApp.DataLayer
             return _context.SaveChanges();
         }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         public void Dispose()
         {
             _context.Dispose();
@@ -58,5 +72,8 @@ namespace MySocialApp.DataLayer
     }
 }
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6

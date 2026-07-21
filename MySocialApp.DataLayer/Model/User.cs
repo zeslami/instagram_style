@@ -20,9 +20,12 @@ public partial class User
     [StringLength(255)]
     public string PasswordHash { get; set; } = null!;
 
+<<<<<<< HEAD
     // تغییر داده شد تا مطابق دیتابیس شود
     public bool IsPublic { get; set; }
 
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
     [StringLength(100)]
     public string FullName { get; set; } = null!;
 
@@ -37,6 +40,7 @@ public partial class User
     [Column(TypeName = "datetime")]
     public DateTime? CreatedAt { get; set; }
 
+<<<<<<< HEAD
     [StringLength(20)]
     public string? PhoneNumber { get; set; }
 
@@ -53,6 +57,16 @@ public partial class User
 
     public virtual ICollection<FollowRequest> FollowRequestReceivers { get; set; }
         = new List<FollowRequest>();
+=======
+    [InverseProperty("User")]
+    public virtual ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
+    [InverseProperty("Receiver")]
+    public virtual ICollection<FollowRequest> FollowRequestReceivers { get; set; } = new List<FollowRequest>();
+
+    [InverseProperty("Sender")]
+    public virtual ICollection<FollowRequest> FollowRequestSenders { get; set; } = new List<FollowRequest>();
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 
     [InverseProperty("User")]
     public virtual ICollection<Like> Likes { get; set; } = new List<Like>();
@@ -62,7 +76,10 @@ public partial class User
 
     [InverseProperty("TaggedUser")]
     public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();
+<<<<<<< HEAD
 
     public ICollection<SavedPost> SavedPosts { get; set; }
         = new List<SavedPost>();
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 }

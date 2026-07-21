@@ -2,6 +2,7 @@
     ViewData["Title"] = "Register";
 }
 
+<<<<<<< HEAD
 <div class="container">
     <div class="sign_up">
         <div class="content">
@@ -84,6 +85,49 @@
         </div>
     </div>
 </div>
+=======
+<h2>Register</h2>
+
+<form asp-action="Register" asp-controller="Account" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label for="username">Username</label>
+        <input type="text" name="username" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="email">Email</label>
+        <input type="email" name="email" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="password">Password</label>
+        <input type="password" name="password" class="form-control" required minlength="6" />
+    </div>
+
+    <div class="mb-3">
+        <label for="fullName">Full Name</label>
+        <input type="text" name="fullName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label for="bio">Bio</label>
+        <textarea name="bio" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="profileImage">Profile Image</label>
+        <input type="file" name="profileImage" class="form-control" accept=".jpg,.jpeg,.png" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+
+<p>
+    Already have an account? <a asp-action="Login" asp-controller="Account">Login here</a>.
+</p>
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

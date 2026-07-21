@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+=======
+﻿using Microsoft.AspNetCore.Mvc;
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 using MySocialApp.DataLayer;
 using MySocialApp.DataLayer.Model;
 using System;
@@ -9,6 +13,7 @@ using System.Security.Claims;
 
 namespace MySocialApp.Controllers
 {
+<<<<<<< HEAD
     [Authorize]
     public class FollowController : Controller
     {
@@ -54,11 +59,49 @@ namespace MySocialApp.Controllers
         }
 
 
+=======
+    public class FollowController : Controller
+    {
+        private readonly UnitOfWork _unitOfWork;
+
+        public FollowController(UnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        [HttpPost]
+        public IActionResult FollowUser(int targetUserId)
+        {
+            int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            var existingRequest = _unitOfWork.FollowRequests
+                .GetAll(fr => fr.SenderId == userId && fr.ReceiverId == targetUserId)
+                .FirstOrDefault();
+
+            if (existingRequest == null)
+            {
+                var followRequest = new FollowRequest
+                {
+                    SenderId = userId,
+                    ReceiverId = targetUserId,
+                    Status = "Accepted",
+                    RequestedAt = DateTime.Now
+                };
+
+                _unitOfWork.FollowRequests.Insert(followRequest);
+                _unitOfWork.Complete();
+            }
+
+            return RedirectToAction("Details", "Profile", new { id = targetUserId });
+        }
+
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         [HttpPost]
         public IActionResult UnfollowUser(int targetUserId)
         {
             int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
+<<<<<<< HEAD
             var fr = _unitOfWork.FollowRequests
                 .GetAll(f => f.SenderId == userId && f.ReceiverId == targetUserId)
                 .FirstOrDefault();
@@ -136,6 +179,19 @@ namespace MySocialApp.Controllers
 
             return RedirectToAction("Details", "Profile",
                 new { username = user.Username });
+=======
+            var followRequest = _unitOfWork.FollowRequests
+                .GetAll(fr => fr.SenderId == userId && fr.ReceiverId == targetUserId)
+                .FirstOrDefault();
+
+            if (followRequest != null)
+            {
+                _unitOfWork.FollowRequests.Delete(followRequest);
+                _unitOfWork.Complete();
+            }
+
+            return RedirectToAction("Details", "Profile", new { id = targetUserId });
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
         }
     }
 }

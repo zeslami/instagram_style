@@ -36,6 +36,9 @@ public partial class Post
     [ForeignKey("UserId")]
     [InverseProperty("Posts")]
     public virtual User User { get; set; } = null!;
+<<<<<<< HEAD
     public ICollection<SavedPost> SavedPosts { get; set; } = new List<SavedPost>();
 
+=======
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 }

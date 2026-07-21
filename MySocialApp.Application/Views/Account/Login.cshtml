@@ -2,6 +2,7 @@
     ViewData["Title"] = "Login";
 }
 
+<<<<<<< HEAD
 <div class="container">
     <div class="login">
         <div class="images d-none d-lg-block">
@@ -86,6 +87,29 @@
         </div>
     </div>
 </div>
+=======
+<h2>Login</h2>
+
+<form asp-action="Login" asp-controller="Account" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label for="usernameOrEmail">Username or Email</label>
+        <input type="text" name="usernameOrEmail" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="password">Password</label>
+        <input type="password" name="password" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+<p>
+    Don't have an account? <a asp-action="Register" asp-controller="Account">Register here</a>.
+</p>
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

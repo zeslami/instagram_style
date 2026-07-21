@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿@model IEnumerable<MySocialApp.DataLayer.Model.Post>
 @using Humanizer
 @using System.Security.Claims
@@ -223,3 +224,118 @@
         </div>
     }
 </div>
+=======
+﻿@using Humanizer
+@using MySocialApp.DataLayer.Model
+@model IEnumerable<Post>
+
+@foreach (var post in Model)
+{
+    // عکس پروفایل کاربر
+    string profileImageSrc;
+    if (post.User.ProfileImage != null && post.User.ProfileImage.Length > 0)
+    {
+        var base64 = Convert.ToBase64String(post.User.ProfileImage);
+        profileImageSrc = $"data:image/png;base64,{base64}";
+    }
+    else
+    {
+        profileImageSrc = "/images/default-profile.png";
+    }
+
+    // لیست مدیا
+    var medias = (post.PostMedia ?? new List<PostMedium>()).ToList();
+
+    <div class="post-card mb-4 border rounded shadow-sm p-3">
+        <!-- بخش پروفایل -->
+        <div class="d-flex align-items-center mb-2">
+            <img src="@profileImageSrc"
+                 class="rounded-circle" style="width:40px;height:40px;object-fit:cover;" />
+            <div class="ms-2">
+                <strong>@post.User.FullName</strong>
+                <div class="text-muted" style="font-size:0.85rem;">
+                    @post.CreatedAt?.Humanize(false)
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش مدیا -->
+        @if (medias.Any())
+        {
+            if (medias.Count > 1)
+            {
+                <div class="owl-carousel owl-theme mb-2">
+                    @foreach (var media in medias)
+                    {
+                        <div class="item">
+                            @if (media.MediaType == "image")
+                            {
+                                <img src="@media.MediaUrl" class="w-100 rounded" />
+                            }
+                            else if (media.MediaType == "video")
+                            {
+                                <video controls class="w-100 rounded">
+                                    <source src="@media.MediaUrl" type="video/mp4" />
+                                </video>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                var media = medias.First();
+                if (media.MediaType == "image")
+                {
+                    <img src="@media.MediaUrl" class="w-100 rounded mb-2" />
+                }
+                else if (media.MediaType == "video")
+                {
+                    <video controls class="w-100 rounded mb-2">
+                        <source src="@media.MediaUrl" type="video/mp4" />
+                    </video>
+                }
+            }
+        }
+
+        <!-- کپشن -->
+        @if (!string.IsNullOrWhiteSpace(post.Caption))
+        {
+            <p>@post.Caption</p>
+        }
+
+        <!-- تگ‌شده‌ها -->
+        @if (post.Tags != null && post.Tags.Any())
+        {
+            <div class="mt-2">
+                <small class="text-muted">با تگ:</small>
+                @foreach (var tag in post.Tags)
+                {
+                    <span class="badge bg-light text-dark">@tag.TaggedUser.FullName</span>
+                }
+            </div>
+        }
+
+        <!-- لایک -->
+        <div class="mt-3">
+            <button class="btn btn-sm btn-outline-primary like-btn" data-id="@post.Id">
+                ❤ لایک (@(post.Likes?.Count ?? 0))
+            </button>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".owl-carousel").owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: true,
+                dots: true,
+                items: 1
+            });
+        });
+    </script>
+}
+>>>>>>> b6a3cbe2c57adbcc221a7759c1533593a11f6ee6
