@@ -1,0 +1,234 @@
+﻿@* @model IEnumerable<MySocialApp.DataLayer.Model.Post> *@
+@model IEnumerable<MySocialApp.DataLayer.Model.Post>
+
+
+@{
+    ViewData["Title"] = "Instagram";
+}
+
+
+
+<style>
+    .search-panel {
+        display: none;
+        position: absolute;
+        top: 60px; /* پایین‌تر از نوار منو */
+        left: 80px; /* کنار آیکون Search */
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        width: 300px;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .search-results {
+        margin-top: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+        .search-results div {
+            display: flex;
+            align-items: center;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+            .search-results div:hover {
+                background: #f5f5f5;
+            }
+
+        .search-results img {
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+</style>
+
+
+<div class="post_page">
+    <!-- nav menu start -->
+    <div class="nav_menu">
+        <div class="fix_top">
+            <div class="nav">
+                <div class="logo">
+                    <a asp-controller="Post" asp-action="Index">
+                        <img class="d-block d-lg-none small-logo" src="~/images/instagram.png" alt="logo">
+                        <img class="d-none d-lg-block" src="~/images/logo_menu.png" alt="logo">
+                    </a>
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li><a class="active" asp-controller="Post" asp-action="Index"><img src="~/images/accueil.png"><span class="d-none d-lg-block">Home</span></a></li>
+
+                        <li id="search_icon">
+                            <a href="#" id="openSearch"><img src="~/images/search.png"><span class="d-none d-lg-block">Search</span></a>
+                        </li>
+
+                        <!-- پنجره جستجوی کاربر -->
+                        <div id="searchPanel" class="search-panel">
+                            <input type="text" id="globalSearchBox" placeholder="Search users..." class="search-input">
+                            <div id="globalSearchResults" class="search-results"></div>
+                        </div>
+                        <li class="notification_icon">
+                            <a asp-controller="Follow" asp-action="FollowRequests">
+                                <img src="~/images/love.png">
+                                <span class="d-none d-lg-block">Notifications</span>
+                            </a>
+                        </li>
+
+
+
+                        <li><a asp-controller="Post" asp-action="Create"><img src="~/images/tab.png"><span class="d-none d-lg-block">Create</span></a></li>
+                        <li>
+                            <a asp-controller="Profile" asp-action="Index" asp-route-username="@User?.Identity?.Name">
+                                <img class="circle story" src="~/images/default-profile.png">
+                                <span class="d-none d-lg-block">Profile</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="more">
+                    <div class="btn-group dropup">
+                        <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="~/images/menu.png">
+                            <span class="d-none d-lg-block">More</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><span>Settings</span><img src="~/images/reglage.png"></a></li>
+                            <li><a class="dropdown-item" href="#"><span>Your activity</span><img src="~/images/history.png"></a></li>
+                            <li><a class="dropdown-item" href="#"><span>Saved</span><img src="~/images/save-instagram.png"></a></li>
+                            <li><a class="dropdown-item" href="#"><span>Switch apperance</span><img src="~/images/moon.png"></a></li>
+                            <li><a class="dropdown-item" href="#"><span>Report a problem</span><img src="~/images/problem.png"></a></li>
+                            <li><a class="dropdown-item bold_border" href="#"><span>Switch accounts</span></a></li>
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout"><span>Log out</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- nav menu end -->
+
+    <div class="second_container">
+        <!-- posts_container -->
+        <div class="main_section">
+            <div class="posts_container">
+
+
+
+                @await Html.PartialAsync("_PostList", Model)
+            </div>
+
+        </div>
+
+        <!-- followers_container -->
+        <div class="followers_container">
+            <div>
+                <div class="cart">
+                    <div>
+                        <div class="img"><img src="~/images/default-profile.png" alt=""></div>
+                        <div class="info">
+                            <p class="name">@User?.Identity?.Name</p>
+                        </div>
+                    </div>
+                    <div class="switch"><a href="#">Switch</a></div>
+                </div>
+                <div class="suggestions">
+                    <div class="title">
+                        <h4>Suggestions for you</h4>
+                        <a class="dark" href="#">See All</a>
+                    </div>
+                    <!-- هیچ نمونه ثابتی اینجا نیست -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/owlcarousel/jquery.min.js"></script>
+    <script src="~/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/js/carousel.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/emojionearea/3.4.2/emojionearea.min.js"></script>
+    <script src="~/js/main.js"></script>
+
+    <script>
+        function fetchUsers(query) {
+            fetch(`/Home/SearchUsers?query=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(users => {
+                    const container = document.getElementById("globalSearchResults");
+                    container.innerHTML = "";
+                    if (users.length > 0) {
+                        users.forEach(u => {
+                            const div = document.createElement("div");
+                            div.innerHTML = `
+                                <img src="${u.profileImage}" width="35" height="35">
+                                <span>${u.name}</span>
+                            `;
+                            div.onclick = () => window.location.href = `/Profile?username=${encodeURIComponent(u.name)}`;
+
+                            container.appendChild(div);
+                        });
+                        container.style.display = "block";
+                    } else {
+                        container.style.display = "none";
+                    }
+                });
+        }
+
+        // هنگام تایپ فیلتر بشود
+                document.getElementById("openSearch").addEventListener("click", function(e) {
+            e.preventDefault();
+            const panel = document.getElementById("searchPanel");
+            panel.style.display = panel.style.display === "none" || panel.style.display === "" ? "block" : "none";
+            if (panel.style.display === "block") {
+                document.getElementById("globalSearchBox").focus();
+            }
+        });
+
+        function fetchUsers(query) {
+            fetch(`/Home/SearchUsers?query=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(users => {
+                    const container = document.getElementById("globalSearchResults");
+                    container.innerHTML = "";
+                    if (users.length > 0) {
+                        users.forEach(u => {
+                            const div = document.createElement("div");
+                            div.innerHTML = `
+                                <img src="${u.profileImage}" width="35" height="35">
+                                <span>${u.name}</span>
+                            `;
+                            div.addEventListener("click", () => {
+                                window.location.href = `/Profile?username=${encodeURIComponent(u.name)}`;
+                            });
+                            container.appendChild(div);
+                        });
+                    }
+                });
+        }
+
+        document.getElementById("globalSearchBox").addEventListener("input", function() {
+            fetchUsers(this.value.trim());
+        });
+
+
+
+
+        // بار اول همه کاربران نمایش داده شوند
+        fetchUsers("");
+    </script>
+}
+
+

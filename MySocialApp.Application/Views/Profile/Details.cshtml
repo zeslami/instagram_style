@@ -1,0 +1,130 @@
+﻿@model MySocialApp.DataLayer.Model.User
+@{
+    var posts = ViewBag.Posts as IEnumerable<MySocialApp.DataLayer.Model.Post> ?? Enumerable.Empty<MySocialApp.DataLayer.Model.Post>();
+
+    var profileImageSrc = Model.ProfileImage != null && Model.ProfileImage.Length > 0
+        ? $"data:image/png;base64,{Convert.ToBase64String(Model.ProfileImage)}"
+        : Url.Content("~/images/default-profile.png");
+
+    bool isOwner = ViewBag.IsOwner != null && (bool)ViewBag.IsOwner;
+    bool isFollowing = ViewBag.IsFollowing != null && (bool)ViewBag.IsFollowing;
+    bool isPending = ViewBag.IsPending != null && (bool)ViewBag.IsPending;
+
+}
+
+<div class="profile_container text-center mb-4">
+    <!-- نمایش اطلاعات کاربر -->
+    <img src="@profileImageSrc" alt="profile photo"
+         class="rounded-circle mb-2"
+         style="width:100px; height:100px; object-fit:cover;" />
+    <h3>@Model.Username</h3>
+    @if (isOwner)
+    {
+        <a class="btn btn-outline-primary btn-sm" href="@Url.Action("Edit", "Profile")">Edit profile</a>
+    }
+    else
+    {
+        if (isFollowing)
+        {
+            <form method="post" action="@Url.Action("UnfollowUser", "Follow", new { targetUserId = Model.Id })" style="display:inline;">
+                <button type="submit" class="btn btn-secondary btn-sm">Unfollow</button>
+            </form>
+        }
+        else if (isPending)
+        {
+            <form method="post" action="@Url.Action("CancelFollowRequest", "Follow", new { targetUserId = Model.Id })" style="display:inline;">
+                <button type="submit" class="btn btn-warning btn-sm">لغو درخواست</button>
+            </form>
+        }
+        else
+        {
+            <form method="post" action="@Url.Action("FollowUser", "Follow", new { targetUserId = Model.Id })" style="display:inline;">
+                <button type="submit" class="btn btn-primary btn-sm">Follow</button>
+            </form>
+        }
+    }
+
+  
+
+    <p class="mt-2">@posts.Count() posts | @(ViewBag.FollowersCount ?? 0) followers | @(ViewBag.FollowingCount ?? 0) following</p>
+    <a asp-action="Followers" asp-route-id="@Model.Id">Followers (@Model.FollowRequestReceivers.Count(fr => fr.Status == "Accepted"))</a>
+    <a asp-action="Following" asp-route-id="@Model.Id">Following (@Model.FollowRequestSenders.Count(fr => fr.Status == "Accepted"))</a>
+
+    @if (!string.IsNullOrEmpty(Model.FullName))
+    {
+        <p class="fw-bold">@Model.FullName</p>
+    }
+    @if (!string.IsNullOrEmpty(Model.Bio))
+    {
+        <p>@Model.Bio</p>
+    }
+</div>
+
+<hr />
+@if (isOwner || isFollowing)
+{
+
+<!-- پست‌ها به صورت گرید -->
+<div class="posts_profile" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:15px;">
+    @foreach (var post in posts)
+    {
+        <div class="post border rounded overflow-hidden" style="background:#fff;">
+            @if (post.PostMedia != null && post.PostMedia.Any())
+            {
+                if (post.PostMedia.Count > 1)
+                {
+                    <div class="owl-carousel owl-theme">
+                        @foreach (var media in post.PostMedia)
+                        {
+                            if (media.MediaType == "image")
+                            {
+                                <div><img src="@media.MediaUrl" style="width:100%; height:auto; object-fit:cover;" /></div>
+                            }
+                            else if (media.MediaType == "video")
+                            {
+                                if (media.MediaUrl.Contains("aparat.com", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    @Html.Raw(media.MediaUrl)
+                                }
+                                else
+                                {
+                                    <video class="w-100" controls preload="metadata">
+                                        <source src="@media.MediaUrl" type="video/mp4" />
+                                    </video>
+                                }
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    var media = post.PostMedia.First();
+                    if (media.MediaType == "image")
+                    {
+                        <img src="@media.MediaUrl" style="width:100%; height:auto; object-fit:cover;" />
+                    }
+                    else if (media.MediaType == "video")
+                    {
+                        if (media.MediaUrl.Contains("aparat.com", StringComparison.OrdinalIgnoreCase))
+                        {
+                            @Html.Raw(media.MediaUrl)
+                        }
+                        else
+                        {
+                            <video class="w-100" controls preload="metadata">
+                                <source src="@media.MediaUrl" type="video/mp4" />
+                            </video>
+                        }
+                    }
+                }
+            }
+        </div>
+    }
+</div>
+}
+else
+{
+    <p style="text-align:center; margin-top:50px; font-size:18px; color:gray;">
+        این پیج را فالو ندارید.
+    </p>
+}

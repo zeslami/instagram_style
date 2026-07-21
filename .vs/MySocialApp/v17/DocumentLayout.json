@@ -1,0 +1,449 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\lisansProject\\MySocialApp\\MySocialApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\unitofwork1\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\unitofwork1\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\services\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\services\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\wwwroot\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\wwwroot\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\wwwroot\\js\\carousel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\wwwroot\\js\\carousel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\wwwroot\\js\\comment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\wwwroot\\js\\comment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\likecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\likecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\model\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\model\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\model\\like.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\model\\like.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\post\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\post\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\post\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\post\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\post\\deleteconfirmed.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\post\\deleteconfirmed.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\post\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\post\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\post\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\post\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\commentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\commentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\views\\notifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\views\\notifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\model\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\model\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.application\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEC6FD8-EB07-4D02-A493-AF61198ACC9B}|MySocialApp.Application\\MySocialApp.Application.csproj|solutionrelative:mysocialapp.application\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|e:\\lisansproject\\mysocialapp\\mysocialapp\\mysocialapp.datalayer\\repositories\\inotificationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9CA77AD1-455F-478A-8C23-FADEB2291EE5}|MySocialApp.DataLayer\\MySocialApp.DataLayer.csproj|solutionrelative:mysocialapp.datalayer\\repositories\\inotificationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 22,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Services\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\Services\\GenericRepository.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Services\\GenericRepository.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\Services\\GenericRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T07:28:07.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\AccountController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwCUAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T08:13:40.007Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\ChatController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\ChatController.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T08:12:12.42Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Home\\Index.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAN8AAAAAAAAAAAAUwOoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T07:25:53.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "carousel.js",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\carousel.js",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\wwwroot\\js\\carousel.js",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\carousel.js",
+              "RelativeToolTip": "MySocialApp.Application\\wwwroot\\js\\carousel.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-19T07:14:08.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Like.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\Like.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\Model\\Like.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\Like.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\Model\\Like.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T07:04:42.46Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "main.js",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\main.js",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\wwwroot\\js\\main.js",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\main.js",
+              "RelativeToolTip": "MySocialApp.Application\\wwwroot\\js\\main.js",
+              "ViewState": "AgIAAI0CAAAAAAAAAAAcwJYCAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-19T06:47:41.499Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Edit.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Post\\Edit.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Edit.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Post\\Edit.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:47:14.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Details.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Post\\Details.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Details.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Post\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:47:12.935Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DeleteConfirmed.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\DeleteConfirmed.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Post\\DeleteConfirmed.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\DeleteConfirmed.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Post\\DeleteConfirmed.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:47:11.762Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Delete.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Post\\Delete.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Delete.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Post\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:47:10.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Create.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Post\\Create.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Post\\Create.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Post\\Create.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:46:18.755Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "comment.js",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\comment.js",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\wwwroot\\js\\comment.js",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\comment.js",
+              "RelativeToolTip": "MySocialApp.Application\\wwwroot\\js\\comment.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-19T06:45:21.638Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CommentController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\CommentController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\CommentController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\CommentController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\CommentController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwCoAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:43:29.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\HomeController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAADwvzoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:42:20.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "site.js",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\wwwroot\\js\\site.js",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "MySocialApp.Application\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-19T06:40:14.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAAAGQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T06:39:22.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LikeController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\LikeController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\LikeController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\LikeController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\LikeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:19:08.635Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\Model\\AppDbContext.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\AppDbContext.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\Model\\AppDbContext.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAiwLkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:09:09.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Program.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Program.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Program.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T05:58:21.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Notifications\\Index.cshtml",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Views\\Notifications\\Index.cshtml",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Views\\Notifications\\Index.cshtml",
+              "RelativeToolTip": "MySocialApp.Application\\Views\\Notifications\\Index.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T05:55:23.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\UnitOfWork1\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\UnitOfWork1\\UnitOfWork.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\UnitOfWork1\\UnitOfWork.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\UnitOfWork1\\UnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T05:53:50.46Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "INotificationRepository.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Repositories\\INotificationRepository.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\Repositories\\INotificationRepository.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Repositories\\INotificationRepository.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\Repositories\\INotificationRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T05:51:24.094Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\Notification.cs",
+              "RelativeDocumentMoniker": "MySocialApp.DataLayer\\Model\\Notification.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.DataLayer\\Model\\Notification.cs",
+              "RelativeToolTip": "MySocialApp.DataLayer\\Model\\Notification.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T05:51:13.137Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "NotificationsController.cs",
+              "DocumentMoniker": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\NotificationsController.cs",
+              "RelativeDocumentMoniker": "MySocialApp.Application\\Controllers\\NotificationsController.cs",
+              "ToolTip": "E:\\lisansProject\\MySocialApp\\MySocialApp\\MySocialApp.Application\\Controllers\\NotificationsController.cs",
+              "RelativeToolTip": "MySocialApp.Application\\Controllers\\NotificationsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T05:50:13.806Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

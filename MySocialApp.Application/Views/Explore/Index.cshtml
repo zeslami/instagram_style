@@ -1,0 +1,67 @@
+﻿@model IEnumerable<MySocialApp.DataLayer.Model.Post>
+
+<div class="explore-grid">
+
+    @foreach (var post in Model)
+    {
+        if (post.PostMedia != null && post.PostMedia.Any())
+        {
+            var media = post.PostMedia.First();
+
+            <div class="explore-item">
+                <a href="/Post/Details/@post.Id">
+
+                    @if (media.MediaType?.Equals("image", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        <img src="@media.MediaUrl" />
+                    }
+                    else if (media.MediaType?.Equals("video", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        if (media.MediaUrl.Contains("aparat.com", StringComparison.OrdinalIgnoreCase))
+                        {
+                            @Html.Raw(media.MediaUrl)
+                        }
+                        else
+                        {
+                            <video autoplay muted loop playsinline>
+                                <source src="@media.MediaUrl" type="video/mp4">
+                            </video>
+                        }
+                    }
+
+                </a>
+            </div>
+        }
+    }
+
+</div>
+
+
+<style>
+
+    .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .explore-item {
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+    }
+
+        .explore-item img,
+        .explore-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .explore-item video {
+            pointer-events: none;
+        }
+
+</style>
+

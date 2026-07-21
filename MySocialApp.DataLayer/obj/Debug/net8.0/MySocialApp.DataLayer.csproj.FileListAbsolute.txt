@@ -1,0 +1,14 @@
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\bin\Debug\net8.0\MySocialApp.DataLayer.deps.json
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\bin\Debug\net8.0\MySocialApp.DataLayer.runtimeconfig.json
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\bin\Debug\net8.0\MySocialApp.DataLayer.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\bin\Debug\net8.0\MySocialApp.DataLayer.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.csproj.AssemblyReference.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.GeneratedMSBuildEditorConfig.editorconfig
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.AssemblyInfoInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.AssemblyInfo.cs
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.csproj.CoreCompileInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\refint\MySocialApp.DataLayer.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\MySocialApp.DataLayer.genruntimeconfig.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.DataLayer\obj\Debug\net8.0\ref\MySocialApp.DataLayer.dll

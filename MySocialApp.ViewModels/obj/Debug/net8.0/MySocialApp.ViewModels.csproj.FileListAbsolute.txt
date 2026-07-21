@@ -1,0 +1,11 @@
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\bin\Debug\net8.0\MySocialApp.ViewModels.deps.json
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\bin\Debug\net8.0\MySocialApp.ViewModels.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\bin\Debug\net8.0\MySocialApp.ViewModels.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.GeneratedMSBuildEditorConfig.editorconfig
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.AssemblyInfoInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.AssemblyInfo.cs
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.csproj.CoreCompileInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\refint\MySocialApp.ViewModels.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\MySocialApp.ViewModels.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.ViewModels\obj\Debug\net8.0\ref\MySocialApp.ViewModels.dll

@@ -1,0 +1,69 @@
+﻿@model MySocialApp.DataLayer.Model.Post
+@{
+    var selectedTags = ViewBag.SelectedTags as List<int> ?? new List<int>();
+}
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div>
+        <label>Caption</label>
+        <textarea asp-for="Caption" class="form-control"></textarea>
+    </div>
+
+    <h4 class="mt-3">مدیاهای فعلی</h4>
+    @foreach (var media in Model.PostMedia)
+    {
+        <div class="d-flex align-items-center mb-2">
+            @if (media.MediaType == "image")
+            {
+                <img src="@media.MediaUrl" style="width:100px;height:auto;margin-right:10px;" />
+            }
+            else
+            {
+                <iframe src="@media.MediaUrl" style="width:150px;height:100px;margin-right:10px;"></iframe>
+            }
+            
+        </div>
+    }
+
+    <h4 class="mt-3">افزودن مدیای جدید</h4>
+    <div id="mediaInputs">
+        <div class="media-input">
+            <input type="text" name="mediaUrls" class="form-control" placeholder="لینک عکس یا ویدیو" />
+        </div>
+    </div>
+    <button type="button" id="addMediaBtn" class="btn btn-secondary mt-2">افزودن مدیا</button>
+    <small>حداکثر مجموع مدیا برای هر پست: ۱۰ عدد</small>
+
+    <h4 class="mt-3">تگ کردن فالوورها</h4>
+    <select name="taggedUserIds" multiple class="form-control">
+        @foreach (var follower in ViewBag.Followers as List<MySocialApp.DataLayer.Model.User>)
+        {
+            var isSelected = selectedTags.Contains(follower.Id) ? "selected" : "";
+            <option value="@follower.Id" selected="@isSelected">
+                @follower.FullName (@follower.Username)
+            </option>
+        }
+    </select>
+    <small>برای انتخاب چند نفر کلید Ctrl یا Shift را نگه دارید.</small>
+
+    <br />
+    <button type="submit" class="btn btn-primary mt-3">به‌روزرسانی پست</button>
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById('addMediaBtn').addEventListener('click', function () {
+            let inputs = document.querySelectorAll('#mediaInputs .media-input');
+            if (inputs.length >= 10) {
+                alert('حداکثر ۱۰ مدیا!');
+                return;
+            }
+            let div = document.createElement('div');
+            div.className = 'media-input mt-2';
+            div.innerHTML = `<input type="text" name="mediaUrls" class="form-control" placeholder="لینک عکس یا ویدیو" />`;
+            document.getElementById('mediaInputs').appendChild(div);
+        });
+    </script>
+}

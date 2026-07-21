@@ -1,0 +1,28 @@
+﻿@using MySocialApp.DataLayer.Model
+@model IEnumerable<Message>
+
+<h2>Chat</h2>
+
+<div class="chat-box">
+
+    @foreach (var msg in Model)
+    {
+        <div class="message">
+            <b>@msg.Sender.Username</b>
+            <p>
+                @msg.TextMessage
+            </p>
+        </div>
+    }
+
+</div>
+
+<form method="post" action="/Message/Send">
+
+    <input type="hidden" name="receiverId" value="@ViewBag.TargetUser.Id" />
+
+    <input type="text" name="message" />
+
+    <button type="submit">Send</button>
+
+</form>

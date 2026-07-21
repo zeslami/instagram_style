@@ -1,0 +1,43 @@
+﻿@model IEnumerable<MySocialApp.DataLayer.Model.Notification>
+
+<h4>درخواست‌های فالو</h4>
+@if (ViewBag.FollowRequests != null)
+{
+    @foreach (var fr in (IEnumerable<MySocialApp.DataLayer.Model.FollowRequest>)ViewBag.FollowRequests)
+    {
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:5px;">
+            <strong>@fr.Sender.Username</strong> از شما درخواست فالو دارد.
+            <form asp-action="Approve" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@fr.Id" />
+                <button type="submit" class="btn btn-success">تایید</button>
+            </form>
+            <form asp-action="Reject" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@fr.Id" />
+                <button type="submit" class="btn btn-danger">رد</button>
+            </form>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>فعالیت‌ها</h4>
+@foreach (var n in Model)
+{
+    <div style="padding:10px; border-bottom:1px solid #eee;">
+        @if (n.Type == "Like")
+        {
+            <span>❤️ پست شما لایک شد.</span>
+        }
+        else if (n.Type == "NewPost")
+        {
+            <span>📸 یک پست جدید از کسانی که فالو کرده‌اید منتشر شد.</span>
+        }
+        <small style="color:gray">@n.CreatedAt.ToShortDateString()</small>
+    </div>
+}
+
+@foreach (var item in Model)
+{
+    <li>@item.Message <small>@item.CreatedAt</small></li>
+}

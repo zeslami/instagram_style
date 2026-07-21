@@ -1,0 +1,27 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Notifications";
+}
+
+<h2>Follow Requests</h2>
+
+@foreach (var fr in Model)
+{
+    <div style="margin-bottom:10px;">
+        <img src="@(fr.Sender.ProfileImage != null
+                                 ? $"data:image/png;base64,{Convert.ToBase64String(fr.Sender.ProfileImage)}"
+                                 : "/images/default-profile.png")"
+         width="40" height="40" style="border-radius:50%;" />
+    <strong>@fr.Sender.Username</strong>
+
+        <form asp-action="Approve" asp-controller="Follow" method="post" style="display:inline;">
+            <input type="hidden" name="id" value="@fr.Id" />
+            <button type="submit">Accept</button>
+        </form>
+
+        <form asp-action="Reject" asp-controller="Follow" method="post" style="display:inline;">
+            <input type="hidden" name="id" value="@fr.Id" />
+            <button type="submit">Reject</button>
+        </form>
+    </div>
+}

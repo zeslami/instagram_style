@@ -1,0 +1,66 @@
+﻿@model IEnumerable<MySocialApp.DataLayer.Model.Post>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="post_page">
+    <!-- Sidebar / Navigation -->
+    <aside class="menu">
+        <div class="logo">
+            <img src="~/images/instagram.png" alt="Instagram logo" />
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a asp-controller="Home" asp-action="Index">
+                        <img src="~/images/accueil.png" alt="Home" /> Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <img src="~/images/search.png" alt="Search" /> Search
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Explore">
+                        <img src="~/images/compass.png" alt="Explore" /> Explore
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <img src="~/images/love.png" alt="Notifications" /> Notifications
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Post" asp-action="Create">
+                        <img src="~/images/tab.png" alt="Create" /> Create
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="Index">
+                        <img src="~/images/default-profile.png" alt="Profile" /> Profile
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="second_container">
+        <div class="posts_container">
+            @await Html.PartialAsync("_PostList", Model)
+        </div>
+
+        <!-- Right sidebar (optional followers/suggestions) -->
+        <aside class="right_sidebar">
+            <!-- می‌تواند شامل پیشنهادات دنبال کردن یا اطلاعات کاربر باشد -->
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/owlcarousel/jquery.min.js"></script>
+    <script src="~/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/js/carousel.js"></script>
+    <script src="~/js/main.js"></script>
+}

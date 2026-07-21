@@ -1,0 +1,48 @@
+﻿@model MySocialApp.DataLayer.Model.Post
+
+@{
+    ViewData["Title"] = "ایجاد پست جدید";
+}
+
+<h2>ایجاد پست جدید</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Caption" class="form-label">کپشن</label>
+        <textarea asp-for="Caption" class="form-control"></textarea>
+        <span asp-validation-for="Caption" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>لینک عکس یا ویدیو (حداکثر ۱۰ عدد)</label>
+        <div id="mediaInputs">
+            <input type="text" name="mediaUrls" class="form-control mb-2" placeholder="https://example.com/media.jpg یا .mp4" />
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addMediaInput()">افزودن لینک دیگر</button>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>تگ کردن کاربران</label>
+        <select name="taggedUserIds" class="form-control" multiple>
+            @foreach (var follower in ViewBag.Followers)
+            {
+                <option value="@follower.Id">@follower.Username</option>
+            }
+        </select>
+        <small class="text-muted">کلید Ctrl یا Shift را برای انتخاب چندکاربر نگه دارید.</small>
+    </div>
+
+    <button type="submit" class="btn btn-primary">ارسال پست</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function addMediaInput() {
+            const div = document.createElement('div');
+            div.innerHTML = '<input type="text" name="mediaUrls" class="form-control mb-2" placeholder="https://example.com/media.jpg یا .mp4" />';
+            document.getElementById('mediaInputs').appendChild(div);
+        }
+    </script>
+}
+

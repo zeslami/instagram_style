@@ -1,0 +1,115 @@
+﻿@using System.Security.Claims
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var isLoggedIn = HttpContextAccessor.HttpContext.User.Identity.IsAuthenticated;
+    var username = isLoggedIn ? HttpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.Name)?.Value : null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MySocialApp</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Owl Carousel CSS -->
+    <link href="~/owlcarousel/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/owlcarousel/owl.theme.default.min.css" rel="stylesheet" />
+
+    <!-- Main Template CSS -->
+    <link href="~/css/main.css" rel="stylesheet" />
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">MySocialApp</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Profile" asp-action="Index">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Notifications" asp-action="Index">Notifications</a></li>
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto">
+                        @if (isLoggedIn)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text me-3">Hi, @username</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link" style="display:inline; padding:0;">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Login</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Register</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container my-4">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-light text-center py-3">
+        <div class="container">
+            <p class="m-0">&copy; @DateTime.Now.Year - MySocialApp</p>
+        </div>
+    </footer>
+
+    <!-- jQuery (must be before Owl Carousel JS) -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Owl Carousel JS -->
+    <script src="~/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Custom Template JS -->
+    <script src="~/js/carousel.js"></script>
+    <script src="~/js/main.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
+</html>
+<nav class="main-nav">
+
+    <a href="/Home">
+        🏠
+    </a>
+
+    <a href="/Explore">
+        🔍
+    </a>
+
+    <a href="/Message">
+        💬
+    </a>
+
+    <a href="/Notifications">
+        🔔
+    </a>
+
+    <a href="/Profile/@User.Identity.Name">
+        👤
+    </a>
+
+</nav>

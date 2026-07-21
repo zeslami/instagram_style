@@ -1,0 +1,11 @@
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\bin\Debug\net8.0\MySocialApp.Utility.deps.json
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\bin\Debug\net8.0\MySocialApp.Utility.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\bin\Debug\net8.0\MySocialApp.Utility.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.GeneratedMSBuildEditorConfig.editorconfig
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.AssemblyInfoInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.AssemblyInfo.cs
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.csproj.CoreCompileInputs.cache
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\refint\MySocialApp.Utility.dll
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\MySocialApp.Utility.pdb
+E:\lisansProject\MySocialApp\MySocialApp\MySocialApp.Utility\obj\Debug\net8.0\ref\MySocialApp.Utility.dll

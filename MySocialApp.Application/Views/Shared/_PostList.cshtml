@@ -1,0 +1,225 @@
+﻿@model IEnumerable<MySocialApp.DataLayer.Model.Post>
+@using Humanizer
+@using System.Security.Claims
+
+
+
+<!-- استایل آپارات -->
+<style>
+    .h_iframe-aparat_embed_frame {
+        position: relative;
+    }
+
+        .h_iframe-aparat_embed_frame .ratio {
+            display: block;
+            width: 100%;
+            padding-top: 57%; /* نسبت تصویر ویدیو */
+        }
+
+        .h_iframe-aparat_embed_frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+</style>
+@{
+    var userProfileImageBase64 = User.Identity.IsAuthenticated && ViewBag.CurrentUserProfileImage != null
+        ? $"data:image/png;base64,{Convert.ToBase64String((byte[])ViewBag.CurrentUserProfileImage)}"
+        : Url.Content("~/images/default-profile.png");
+}
+
+
+ <div class="posts"> 
+    @foreach (var post in Model)
+    {
+        var profileImageSrc = post.User.ProfileImage != null && post.User.ProfileImage.Length > 0
+        ? $"data:image/png;base64,{Convert.ToBase64String(post.User.ProfileImage)}"
+        : Url.Content("~/images/default-profile.png");
+
+        var currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "0");
+        bool hasLiked = post.Likes != null && post.Likes.Any(l => l.UserId == currentUserId);
+
+      
+        <div class="post"> 
+            <!-- اطلاعات کاربر -->
+            <div class="info">
+                <div class="person">
+                    <img src="@profileImageSrc" alt="Profile" />
+                    <a href="#">@post.User.Username</a>
+                    <span class="circle">.</span>
+                    <span>@post.CreatedAt?.Humanize(false)</span>
+                </div>
+                <div class="more">
+                    <img src="~/images/show_more.png" alt="more" />
+                </div>
+            </div>
+
+            <!-- بخش رسانه -->
+            @if (post.PostMedia != null && post.PostMedia.Any())
+            {
+                if (post.PostMedia.Count > 1)
+                {
+                    <!-- حالت چند رسانه -->
+                    <div class="owl-carousel owl-theme">
+                        @foreach (var media in post.PostMedia)
+                        {
+                            <div>
+                                @if (media.MediaType?.Equals("image", StringComparison.OrdinalIgnoreCase) == true)
+                                {
+                                    <img src="@media.MediaUrl" alt="Post Image" />
+                                }
+                                else if (media.MediaType?.Equals("video", StringComparison.OrdinalIgnoreCase) == true)
+                                {
+                                    if (media.MediaUrl.Contains("aparat.com", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <!-- ویدیو آپارات -->
+                                        @Html.Raw(media.MediaUrl)
+                                    }
+                                    else
+                                    {
+                                        <!-- ویدیو mp4 -->
+                                        <video controls width="560" preload="metadata">
+                                            <source src="@media.MediaUrl" type="video/mp4" />
+                                            مرورگر شما از ویدئو پشتیبانی نمی‌کند.
+                                        </video>
+                                    }
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <!-- حالت تک رسانه -->
+                    var media = post.PostMedia.First();
+
+                    if (media.MediaType?.Equals("image", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        <div class="image">
+                            <img src="@media.MediaUrl" alt="Post Image" />
+                        </div>
+                    }
+                    else if (media.MediaType?.Equals("video", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        if (media.MediaUrl.Contains("aparat.com", StringComparison.OrdinalIgnoreCase))
+                        {
+                            @Html.Raw(media.MediaUrl)
+                        }
+                        else
+                        {
+                            <video controls width="560" preload="metadata">
+                                <source src="@media.MediaUrl" type="video/mp4" />
+                                مرورگر شما از ویدئو پشتیبانی نمی‌کند.
+                            </video>
+                        }
+                    }
+                }
+            }
+
+            <!-- بخش توضیحات -->
+            <div class="desc">
+                <div class="icons">
+                    <div class="icon_left d-flex">
+                        <div class="like @(hasLiked ? "love" : "")" data-post-id="@post.Id">
+                            <img class="not_loved @(hasLiked ? "hide_img" : "")" src="~/images/love.png">
+                            <img class="loved @(hasLiked ? "display" : "")" src="~/images/heart.png">
+                        </div>
+
+
+                        <!-- فرم ارسال کامنت -->
+                        <div class="comment-section" data-post-id="@post.Id">
+                            <div class="chat">
+                                <button type="button" data-bs-toggle="modal" data-bs-target="#message_modal-@post.Id">
+                                    <img src="@Url.Content("~/images/bubble-chat.png")" alt="Comments">
+                                </button>
+                            </div>
+
+                            <!-- Modal یکتا برای هر پست -->
+                            <div class="modal fade" id="message_modal-@post.Id" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- لیست کامنت -->
+                                        <div class="modal-body">
+                                            <div id="comments-list-@post.Id">
+                                                <div id="comments-list-@post.Id" class="comments-container">
+                                                @foreach (var comment in post.Comments.Where(c => c.ParentCommentId == null))
+                                                {
+                                                    <div class="comment-item" data-comment-id="@comment.Id">
+                                                        <div class="comment-header">
+                                                            @* <img src="~/uploads/@comment.User.ProfileImage" class="comment-avatar" /> *@
+                                                            <div class="comment-user">
+                                                                <strong>@comment.User.FullName</strong>
+                                                                <small>@comment.CreatedAt?.ToString("yyyy/MM/dd HH:mm")</small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="comment-text">
+                                                            @comment.CommentText
+                                                        </div>
+                                                        <a href="#" class="reply-btn" data-comment-id="@comment.Id">Reply</a>
+
+                                                        <div class="replies-container">
+                                                            
+                                                            @foreach (var reply in comment.InverseParentComment)
+                                                            {
+                                                                <div class="comment reply" data-comment-id="@reply.Id">
+                                                                    <div class="comment-header">
+                                                                        @* <img src="~/uploads/@reply.User.ProfileImage" class="comment-avatar" /> *@
+                                                                        <div class="comment-user">
+                                                                            <strong>@reply.User.FullName</strong>
+                                                                            <small>@reply.CreatedAt?.ToString("yyyy/MM/dd HH:mm")</small>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment-text">
+                                                                        @reply.CommentText
+                                                                    </div>
+                                                                  
+
+                                                                    <a href="#" class="reply-btn" data-comment-id="@reply.Id">Reply</a>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- فرم ارسال کامنت -->
+                                        <div class="modal-footer">
+                                            <input type="text" class="form-control" id="comment-input-@post.Id" placeholder="Type a comment...">
+                                            <button type="button" class="btn btn-primary send-comment-btn" data-post-id="@post.Id">Send</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        
+                    </div>
+                    
+                </div>
+
+                <div class="liked">
+                    <a class="bold" href="#" id="like-count-@post.Id">
+                        @(post.Likes?.Count ?? 0) likes
+                    </a>
+                </div>
+
+                @if (!string.IsNullOrEmpty(post.Caption))
+                {
+                    <div class="post_desc">
+                        <p>
+                            <a class="bold" href="#">@post.User.Username</a>
+                            @post.Caption
+                        </p>
+                    </div>
+                }
+            </div>
+        
+        </div>
+    }
+</div>
